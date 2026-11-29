@@ -1,4 +1,4 @@
-// Configuración de Vite y Vitest: dos entradas HTML y servidor fijo para Tauri.
+// Configuración de Vite y Vitest: tres entradas HTML y servidor fijo para Tauri.
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { defineConfig } from "vitest/config";
 import pkg from "./package.json" with { type: "json" };
@@ -22,6 +22,7 @@ export default defineConfig({
       input: {
         main: "index.html",
         settings: "settings.html",
+        changelog: "changelog.html",
       },
     },
   },

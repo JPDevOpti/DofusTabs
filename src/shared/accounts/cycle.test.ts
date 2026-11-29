@@ -4,7 +4,7 @@ import type { Account } from "./account";
 import { nextInCycle } from "./cycle";
 
 function account(id: string, inCycle: boolean): Account {
-  return { id, name: id, className: "Yopuka", primary: false, inCycle };
+  return { id, name: id, className: "Yopuka", game: "dofus3", primary: false, inCycle };
 }
 
 describe("nextInCycle", () => {

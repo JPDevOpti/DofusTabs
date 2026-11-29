@@ -8,6 +8,8 @@
     moveAccount,
     selectAccount,
   } from "../shared/accounts/account-store.svelte";
+  import { sendGameArea } from "../shared/ipc/accounts";
+  import { openChangelog } from "../shared/ipc/changelog-window";
   import { openSettings } from "../shared/ipc/settings-window";
 </script>
 
@@ -20,8 +22,13 @@
       onselect={selectAccount}
       onmove={moveAccount}
       onopensettings={openSettings}
+      onopenchangelog={openChangelog}
     />
-    <GameHost accounts={accountStore.accounts} activeId={accountStore.activeId} />
+    <GameHost
+      accounts={accountStore.accounts}
+      activeId={accountStore.activeId}
+      onarea={sendGameArea}
+    />
   </div>
 </div>
 

@@ -39,6 +39,23 @@
         "visible": false,
         "alwaysOnTop": true,
         "skipTaskbar": true
+      },
+      {
+        "label": "changelog",
+        "title": "Novedades",
+        "url": "changelog.html",
+        "width": 520,
+        "height": 600,
+        "minWidth": 520,
+        "minHeight": 600,
+        "maxWidth": 520,
+        "maxHeight": 600,
+        "center": true,
+        "resizable": true,
+        "decorations": false,
+        "visible": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true
       }
     ],
     "security": {
