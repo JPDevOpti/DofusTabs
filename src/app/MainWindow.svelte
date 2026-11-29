@@ -3,7 +3,11 @@
   import GameHost from "../features/game-host/GameHost.svelte";
   import Sidebar from "../features/sidebar/Sidebar.svelte";
   import Titlebar from "../features/titlebar/Titlebar.svelte";
-  import { accountStore, selectAccount } from "../shared/accounts/account-store.svelte";
+  import {
+    accountStore,
+    moveAccount,
+    selectAccount,
+  } from "../shared/accounts/account-store.svelte";
   import { openSettings } from "../shared/ipc/settings-window";
 </script>
 
@@ -14,6 +18,7 @@
       accounts={accountStore.accounts}
       activeId={accountStore.activeId}
       onselect={selectAccount}
+      onmove={moveAccount}
       onopensettings={openSettings}
     />
     <GameHost accounts={accountStore.accounts} activeId={accountStore.activeId} />
