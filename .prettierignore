@@ -1,0 +1,9 @@
+# Rutas que Prettier no revisa.
+node_modules
+dist
+target
+src-tauri
+crates
+odd
+package-lock.json
+src/assets

@@ -1,0 +1,124 @@
+<!-- Barra lateral: cuentas abiertas, botón de configuración y versión. -->
+<script lang="ts">
+  import type { Account } from "../../shared/accounts/account";
+  import { nextInCycle } from "../../shared/accounts/cycle";
+  import IconButton from "../../shared/ui/IconButton.svelte";
+  import AccountTile from "./AccountTile.svelte";
+  import { versionLabel } from "./version-label";
+
+  interface Props {
+    accounts: readonly Account[];
+    activeId: string | null;
+    onselect: (id: string) => void;
+    onopensettings: () => void;
+  }
+
+  let { accounts, activeId, onselect, onopensettings }: Props = $props();
+
+  const nextId = $derived(nextInCycle(accounts, activeId)?.id);
+</script>
+
+<aside aria-label="Cuentas abiertas">
+  {#if accounts.length === 0}
+    <div class="empty">
+      <span class="placeholder" aria-hidden="true"></span>
+      <span class="empty-label">Sin cuentas</span>
+    </div>
+  {:else}
+    <div class="tiles">
+      {#each accounts as account, index (account.id)}
+        <AccountTile
+          {account}
+          order={index + 1}
+          active={account.id === activeId}
+          next={account.id === nextId}
+          {onselect}
+        />
+      {/each}
+    </div>
+  {/if}
+
+  <div class="footer">
+    <IconButton label="Abrir configuración" variant="wide" onclick={onopensettings}>
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+        /><circle cx="12" cy="12" r="3" />
+      </svg>
+    </IconButton>
+    <span class="version">{versionLabel(__APP_VERSION__)}</span>
+  </div>
+</aside>
+
+<style>
+  aside {
+    display: flex;
+    flex: 0 0 var(--sidebar-width);
+    flex-direction: column;
+    border-right: 1px solid var(--color-line-08);
+    background: var(--color-chrome);
+  }
+
+  .tiles {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    padding: 16px 8px;
+    overflow-y: auto;
+  }
+
+  /* Sin cuentas */
+  .empty {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 0;
+    padding: 20px 8px 16px;
+  }
+
+  .placeholder {
+    display: block;
+    width: var(--tile-size);
+    height: var(--tile-size);
+    border: 1px dashed var(--color-line-22);
+    border-radius: var(--radius-12);
+  }
+
+  .empty-label {
+    font-size: var(--text-11);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text-faint);
+  }
+
+  /* Pie */
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 8px 10px;
+    border-top: 1px solid var(--color-line-08);
+  }
+
+  .version {
+    font-family: var(--font-mono);
+    font-size: var(--text-11);
+    font-weight: 500;
+    color: var(--color-text-faint);
+  }
+</style>

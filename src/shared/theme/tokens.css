@@ -1,0 +1,67 @@
+/* Colores y medidas del diseño de DofusTabs. */
+:root {
+  /* Superficies */
+  --color-chrome: #0e1210;
+  --color-stage: #070a08;
+  --color-surface: #171c19;
+  --color-panel: #121614;
+  --color-well: #0b0e0c;
+  --color-raised: #1f2622;
+
+  /* Texto */
+  --color-text: #ece8dd;
+  --color-text-muted: #b4b2a6;
+  --color-text-faint: #979a8f;
+
+  /* Acento */
+  --color-accent: #e2a53b;
+  --color-accent-hover: #f0bc5e;
+  --color-accent-ring: rgba(226, 165, 59, 0.5);
+  --color-on-accent: #17120a;
+
+  /* Cerrar */
+  --color-danger: #b5382e;
+  --color-on-danger: #ffffff;
+
+  /* Líneas */
+  --color-line-06: rgba(236, 232, 221, 0.06);
+  --color-line-08: rgba(236, 232, 221, 0.08);
+  --color-line-10: rgba(236, 232, 221, 0.1);
+  --color-line-12: rgba(236, 232, 221, 0.12);
+  --color-line-16: rgba(236, 232, 221, 0.16);
+  --color-line-18: rgba(236, 232, 221, 0.18);
+  --color-line-22: rgba(236, 232, 221, 0.22);
+  --color-line-28: rgba(236, 232, 221, 0.28);
+  --color-key-shade: rgba(0, 0, 0, 0.5);
+
+  /* Tipografía */
+  --font-sans: "Figtree Variable", "Figtree", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-18: 18px;
+  --text-28: 28px;
+
+  /* Radios */
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-9: 9px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+
+  /* Medidas */
+  --titlebar-height: 32px;
+  --window-control-width: 46px;
+  --sidebar-width: 80px;
+  --tile-size: 48px;
+  --badge-size: 18px;
+  --control-height: 44px;
+  --segment-height: 36px;
+  --opacity-dimmed: 0.6;
+
+  /* Foco */
+  --focus-ring: 2px solid var(--color-accent);
+}
