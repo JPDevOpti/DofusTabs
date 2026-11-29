@@ -81,7 +81,6 @@
   .panel {
     display: flex;
     flex-direction: column;
-    height: 100%;
     background: var(--color-surface);
     box-shadow: inset 0 0 0 1px var(--color-line-12);
   }
@@ -140,10 +139,7 @@
   }
 
   .content {
-    flex: 1 1 0;
-    min-height: 0;
     padding: 4px 24px 16px;
-    overflow-y: auto;
   }
 
   /* Pie */

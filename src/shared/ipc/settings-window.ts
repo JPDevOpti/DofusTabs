@@ -1,4 +1,4 @@
-// Apertura y cierre de la ventana de configuración.
+// Apertura, cierre y tamaño de la ventana de configuración.
 import { invoke } from "@tauri-apps/api/core";
 import { isTauri } from "./runtime";
 
@@ -21,4 +21,10 @@ export async function closeSettings(): Promise<void> {
     return;
   }
   previewPage("index.html");
+}
+
+export async function fitSettings(height: number): Promise<void> {
+  if (isTauri()) {
+    await invoke("fit_settings", { height });
+  }
 }

@@ -13,7 +13,8 @@ pub fn run() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             commands::window::open_settings,
-            commands::window::close_settings
+            commands::window::close_settings,
+            commands::window::fit_settings
         ])
         .on_window_event(|window, event| {
             // Cierre de ventanas.
