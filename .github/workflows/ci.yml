@@ -1,27 +1,30 @@
-# Compila y prueba la aplicación en Windows.
+# Compila y prueba la aplicación en Windows y en Linux.
 name: CI
 
 on:
   push:
+    branches: [rewrite]
   pull_request:
 
-jobs:
-  windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
+permissions:
+  contents: read
 
-      - uses: actions/setup-node@v4
+jobs:
+  frontend:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
 
-      - uses: dtolnay/rust-toolchain@stable
-
-      - uses: Swatinem/rust-cache@v2
-
       - name: Instalar dependencias de la interfaz
         run: npm ci
+
+      - name: Revisar formato de la interfaz
+        run: npm run format:check
 
       - name: Revisar tipos de la interfaz
         run: npm run typecheck
@@ -29,11 +32,43 @@ jobs:
       - name: Probar la interfaz
         run: npm test
 
+  rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [windows-latest, ubuntu-22.04]
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Instalar dependencias del sistema (Linux)
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
       - name: Compilar la interfaz
-        run: npm run build
+        run: |
+          npm ci
+          npm run build
 
-      - name: Revisar el workspace de Rust
-        run: cargo check --workspace
+      - name: Revisar formato de Rust
+        run: cargo fmt --all --check
 
-      - name: Probar el workspace de Rust
-        run: cargo test --workspace
+      - name: Revisar el workspace
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Probar el dominio y los adaptadores
+        run: cargo test --locked -p dofustabs-core -p dofustabs-platform-linux -p dofustabs-platform-windows
