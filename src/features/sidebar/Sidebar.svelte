@@ -1,5 +1,6 @@
 <!-- Barra lateral: cuentas abiertas, botón de configuración y versión. -->
 <script lang="ts">
+  import { tick } from "svelte";
   import type { Account } from "../../shared/accounts/account";
   import { nextInCycle } from "../../shared/accounts/cycle";
   import IconButton from "../../shared/ui/IconButton.svelte";
@@ -10,13 +11,67 @@
     accounts: readonly Account[];
     activeId: string | null;
     onselect: (id: string) => void;
+    onmove: (id: string, to: number) => void;
     onopensettings: () => void;
   }
 
-  let { accounts, activeId, onselect, onopensettings }: Props = $props();
+  let { accounts, activeId, onselect, onmove, onopensettings }: Props = $props();
+
+  const DRAG_THRESHOLD = 6;
 
   const nextId = $derived(nextInCycle(accounts, activeId)?.id);
+
+  let list = $state<HTMLElement>();
+  let pressed = $state<{ id: string; y: number } | null>(null);
+  let dragging = $state<string | null>(null);
+  let dragged = false;
+
+  function press(id: string, event: PointerEvent) {
+    if (event.button !== 0) return;
+    dragged = false;
+    pressed = { id, y: event.clientY };
+  }
+
+  function release() {
+    pressed = null;
+    dragging = null;
+  }
+
+  // Arrastre con el puntero
+  function drag(event: PointerEvent) {
+    if (!pressed || !list) return;
+    if (event.buttons === 0) {
+      release();
+      return;
+    }
+    if (!dragging && Math.abs(event.clientY - pressed.y) < DRAG_THRESHOLD) return;
+    dragging = pressed.id;
+    dragged = true;
+    const tiles = [...list.querySelectorAll<HTMLElement>("[data-account]")];
+    const over = tiles.findIndex((tile) => {
+      const box = tile.getBoundingClientRect();
+      return event.clientY >= box.top && event.clientY < box.bottom;
+    });
+    if (over !== -1) onmove(pressed.id, over);
+  }
+
+  // Reorden con el teclado
+  async function moveWithKeys(id: string, step: number) {
+    onmove(id, accounts.findIndex((account) => account.id === id) + step);
+    await tick();
+    list?.querySelector<HTMLElement>(`[data-account="${id}"]`)?.focus();
+  }
+
+  function select(id: string) {
+    if (dragged) {
+      dragged = false;
+      return;
+    }
+    onselect(id);
+  }
 </script>
+
+<svelte:window onpointermove={drag} onpointerup={release} />
 
 <aside aria-label="Cuentas abiertas">
   {#if accounts.length === 0}
@@ -25,14 +80,17 @@
       <span class="empty-label">Sin cuentas</span>
     </div>
   {:else}
-    <div class="tiles">
+    <div class="tiles" bind:this={list}>
       {#each accounts as account, index (account.id)}
         <AccountTile
           {account}
           order={index + 1}
           active={account.id === activeId}
           next={account.id === nextId}
-          {onselect}
+          dragging={account.id === dragging}
+          onselect={select}
+          onpress={press}
+          onmovekey={moveWithKeys}
         />
       {/each}
     </div>

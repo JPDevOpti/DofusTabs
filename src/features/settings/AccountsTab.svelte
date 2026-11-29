@@ -2,6 +2,7 @@
 <script lang="ts">
   import { tick } from "svelte";
   import { classIconUrl } from "../../shared/accounts/class-icons";
+  import { moveItem } from "../../shared/accounts/order";
   import IconButton from "../../shared/ui/IconButton.svelte";
   import Switch from "../../shared/ui/Switch.svelte";
   import Card from "./Card.svelte";
@@ -28,10 +29,7 @@
   }
 
   function move(from: number, to: number) {
-    if (to < 0 || to >= accounts.length || to === from) return;
-    const reordered = [...accounts];
-    reordered.splice(to, 0, ...reordered.splice(from, 1));
-    accounts = reordered;
+    accounts = moveItem(accounts, from, to);
   }
 
   // Arrastre con el puntero

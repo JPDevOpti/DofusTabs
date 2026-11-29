@@ -8,15 +8,38 @@
     order: number;
     active: boolean;
     next: boolean;
+    dragging: boolean;
     onselect: (id: string) => void;
+    onpress: (id: string, event: PointerEvent) => void;
+    onmovekey: (id: string, step: number) => void;
   }
 
-  let { account, order, active, next, onselect }: Props = $props();
+  let { account, order, active, next, dragging, onselect, onpress, onmovekey }: Props = $props();
 
   const iconUrl = $derived(classIconUrl(account.className));
+
+  // Reorden con Alt y las flechas
+  function keydown(event: KeyboardEvent) {
+    if (!event.altKey) return;
+    const step = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0;
+    if (step === 0) return;
+    event.preventDefault();
+    onmovekey(account.id, step);
+  }
 </script>
 
-<button type="button" class:active aria-pressed={active} onclick={() => onselect(account.id)}>
+<button
+  type="button"
+  class:active
+  class:dragging
+  data-account={account.id}
+  aria-pressed={active}
+  aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+  title="Arrastra para cambiar el orden"
+  onclick={() => onselect(account.id)}
+  onpointerdown={(event) => onpress(account.id, event)}
+  onkeydown={keydown}
+>
   <span class="slot">
     <span class="face">
       {#if iconUrl}
@@ -66,6 +89,13 @@
     border: 0;
     background: transparent;
     cursor: pointer;
+    touch-action: none;
+    user-select: none;
+  }
+
+  button.dragging {
+    opacity: 0.6;
+    cursor: grabbing;
   }
 
   button:hover .face {
