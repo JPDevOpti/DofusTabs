@@ -1,0 +1,39 @@
+# Compila y prueba la aplicación en Windows.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Instalar dependencias de la interfaz
+        run: npm ci
+
+      - name: Revisar tipos de la interfaz
+        run: npm run typecheck
+
+      - name: Probar la interfaz
+        run: npm test
+
+      - name: Compilar la interfaz
+        run: npm run build
+
+      - name: Revisar el workspace de Rust
+        run: cargo check --workspace
+
+      - name: Probar el workspace de Rust
+        run: cargo test --workspace
