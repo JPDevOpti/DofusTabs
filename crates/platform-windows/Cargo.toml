@@ -1,0 +1,7 @@
+# Adaptadores de DofusTabs contra la API de Windows.
+[package]
+name = "dofustabs-platform-windows"
+description = "Adaptadores de DofusTabs para la API de Windows"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true

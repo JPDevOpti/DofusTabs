@@ -1,0 +1,7 @@
+# Dominio puro de DofusTabs.
+[package]
+name = "dofustabs-core"
+description = "Dominio de DofusTabs, sin dependencias de Windows ni de Tauri"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true

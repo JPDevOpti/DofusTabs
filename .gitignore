@@ -1,0 +1,15 @@
+# Dependencias y salidas de compilación.
+node_modules
+dist
+target
+src-tauri/gen/schemas
+
+# Registros.
+*.log
+
+# Archivos locales y de editores.
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
