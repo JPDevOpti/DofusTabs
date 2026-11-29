@@ -1,11 +1,6 @@
 // Apertura, cierre y tamaño de la ventana de configuración.
 import { invoke } from "@tauri-apps/api/core";
-import { isTauri } from "./runtime";
-
-// Vista previa en el navegador
-function previewPage(page: string): void {
-  window.location.assign(`${page}${window.location.search}`);
-}
+import { isTauri, previewPage } from "./runtime";
 
 export async function openSettings(): Promise<void> {
   if (isTauri()) {

@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { Account } from "../../shared/accounts/account";
   import { classIconUrl } from "../../shared/accounts/class-icons";
+  import { nameInitials } from "../../shared/accounts/initials";
 
   interface Props {
     account: Account;
@@ -45,7 +46,7 @@
       {#if iconUrl}
         <img src={iconUrl} alt={account.className} width="48" height="48" draggable="false" />
       {:else}
-        {account.className.slice(0, 2)}
+        {nameInitials(account.name)}
       {/if}
     </span>
     <span class="badge order">{order}</span>

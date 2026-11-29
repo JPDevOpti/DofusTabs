@@ -1,8 +1,8 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permisos de las ventanas principal y de configuración",
-  "windows": ["main", "settings"],
+  "description": "Permisos de las ventanas principal, de configuración y de novedades",
+  "windows": ["main", "settings", "changelog"],
   "permissions": [
     "core:default",
     "core:window:allow-close",

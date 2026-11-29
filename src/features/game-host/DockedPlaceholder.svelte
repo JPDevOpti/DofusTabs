@@ -9,12 +9,14 @@
   }
 
   let { account, order, total }: Props = $props();
+
+  const position = $derived(`cuenta ${order} de ${total}`);
 </script>
 
 <div class="panel">
   <span class="label">Ventana del juego embebida</span>
   <span class="name">{account.name}</span>
-  <span class="detail">{account.className} · cuenta {order} de {total}</span>
+  <span class="detail">{account.className ? `${account.className} · ${position}` : position}</span>
 </div>
 
 <style>

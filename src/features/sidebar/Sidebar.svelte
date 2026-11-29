@@ -1,11 +1,11 @@
-<!-- Barra lateral: cuentas abiertas, botón de configuración y versión. -->
+<!-- Barra lateral: cuentas abiertas, botón de configuración y botón de versión. -->
 <script lang="ts">
   import { tick } from "svelte";
   import type { Account } from "../../shared/accounts/account";
   import { nextInCycle } from "../../shared/accounts/cycle";
   import IconButton from "../../shared/ui/IconButton.svelte";
+  import { versionLabel } from "../../shared/version/version-label";
   import AccountTile from "./AccountTile.svelte";
-  import { versionLabel } from "./version-label";
 
   interface Props {
     accounts: readonly Account[];
@@ -13,9 +13,12 @@
     onselect: (id: string) => void;
     onmove: (id: string, to: number) => void;
     onopensettings: () => void;
+    onopenchangelog: () => void;
   }
 
-  let { accounts, activeId, onselect, onmove, onopensettings }: Props = $props();
+  let { accounts, activeId, onselect, onmove, onopensettings, onopenchangelog }: Props = $props();
+
+  const version = versionLabel(__APP_VERSION__);
 
   const DRAG_THRESHOLD = 6;
 
@@ -114,7 +117,14 @@
         /><circle cx="12" cy="12" r="3" />
       </svg>
     </IconButton>
-    <span class="version">{versionLabel(__APP_VERSION__)}</span>
+    <button
+      type="button"
+      class="version"
+      aria-label={`Novedades de la ${version}`}
+      onclick={onopenchangelog}
+    >
+      {version}
+    </button>
   </div>
 </aside>
 
@@ -174,9 +184,25 @@
   }
 
   .version {
+    width: 64px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-6);
+    background: transparent;
     font-family: var(--font-mono);
     font-size: var(--text-11);
     font-weight: 500;
     color: var(--color-text-faint);
+    cursor: pointer;
+  }
+
+  .version:hover {
+    background: var(--color-raised);
+    color: var(--color-text);
+  }
+
+  .version:active {
+    transform: scale(0.97);
   }
 </style>
