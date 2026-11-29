@@ -1,0 +1,5 @@
+# Finales de línea iguales en todos los sistemas.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
