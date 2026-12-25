@@ -12,6 +12,8 @@ mod desktop;
 #[cfg(windows)]
 mod hotkeys;
 #[cfg(windows)]
+mod taskbar;
+#[cfg(windows)]
 mod win32;
 
 #[cfg(windows)]

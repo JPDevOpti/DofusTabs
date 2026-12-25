@@ -22,7 +22,6 @@ export interface WindowOptions {
 export interface BackgroundOptions {
   focusOnOpen: boolean;
   powerSaving: boolean;
-  muteBackground: boolean;
 }
 
 export interface Settings {
@@ -58,7 +57,6 @@ export function defaultSettings(accounts: readonly Account[]): Settings {
     background: {
       focusOnOpen: true,
       powerSaving: true,
-      muteBackground: false,
     },
   };
 }

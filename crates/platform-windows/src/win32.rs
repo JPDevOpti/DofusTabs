@@ -18,6 +18,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging as wm;
 use crate::handle::{parse_window_id, window_id};
 use crate::keys;
 use crate::styles;
+use crate::taskbar;
 
 const TITLE_CAPACITY: i32 = 512;
 const IMAGE_PATH_CAPACITY: u32 = 32_768;
@@ -216,6 +217,14 @@ impl Window {
 
     pub(crate) fn restore_quietly(self) {
         unsafe { wm::ShowWindow(self.raw(), wm::SW_SHOWNOACTIVATE) };
+    }
+
+    pub(crate) fn leave_taskbar(self) {
+        taskbar::set_button(self.raw(), false);
+    }
+
+    pub(crate) fn join_taskbar(self) {
+        taskbar::set_button(self.raw(), true);
     }
 
     pub(crate) fn minimize_quietly(self) {

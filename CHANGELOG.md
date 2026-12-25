@@ -12,7 +12,7 @@ Reescritura completa de la app. Comparada con la 1.0, las cuentas dejan de ser v
 - Compatibilidad con Dofus Retro, además de Dofus 3.
 - Atajo para volver a la cuenta principal: F3.
 - Las cuentas nuevas aparecen solas al abrir el juego, sin botón de refrescar.
-- Opciones para las cuentas que no estás viendo: modo ahorro y silenciarlas.
+- Modo ahorro para las cuentas que no estás viendo.
 - Ventana de novedades al pulsar la versión en la barra lateral.
 
 ### Cambios

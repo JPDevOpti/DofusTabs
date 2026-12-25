@@ -184,7 +184,7 @@
   }
 
   .version {
-    width: 64px;
+    width: 52px;
     height: 24px;
     padding: 0;
     border: 0;

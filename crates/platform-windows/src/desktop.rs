@@ -162,15 +162,17 @@ impl WindowsDesktop {
             window.restore_quietly();
         }
         self.mark_hidden(window, false);
-        if !focus {
-            return window.place_over(area);
+        if focus {
+            window.dock_over(area)?;
+            window.bring_to_front();
+            if let Some(main) = self.main_window()? {
+                main.put_behind(window)?;
+            }
+        } else {
+            window.place_over(area)?;
         }
-        window.dock_over(area)?;
-        window.bring_to_front();
-        match self.main_window()? {
-            Some(main) => main.put_behind(window),
-            None => Ok(()),
-        }
+        window.leave_taskbar();
+        Ok(())
     }
 }
 
@@ -224,6 +226,7 @@ impl WindowSystem for WindowsDesktop {
             return Err(PlatformError::Io(format!("ShowWindow {window_id}")));
         }
         self.mark_hidden(window, true);
+        window.leave_taskbar();
         Ok(())
     }
 
@@ -292,5 +295,7 @@ fn restore(window: Window, original: &Original) -> Result<(), PlatformError> {
     window.set_style(restored_style(original.style, window.style()?))?;
     window.set_ex_style(restored_ex_style(original.ex_style, window.ex_style()?))?;
     window.refresh_frame()?;
-    window.restore_placement(original.placement)
+    window.restore_placement(original.placement)?;
+    window.join_taskbar();
+    Ok(())
 }
