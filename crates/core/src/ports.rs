@@ -48,18 +48,6 @@ pub enum ShortcutAction {
 
 impl ShortcutAction {
     pub const ALL: [ShortcutAction; 3] = [Self::Previous, Self::Next, Self::Primary];
-
-    pub fn name(self) -> &'static str {
-        match self {
-            Self::Previous => "previous",
-            Self::Next => "next",
-            Self::Primary => "primary",
-        }
-    }
-
-    pub fn from_name(name: &str) -> Option<ShortcutAction> {
-        Self::ALL.into_iter().find(|action| action.name() == name)
-    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -98,8 +86,6 @@ impl Shortcut {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PlatformEvent {
     WindowsChanged,
-    MainWindowMoved,
-    EnvironmentReset,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -243,21 +229,6 @@ mod tests {
             height: 3,
         };
         assert_eq!(area.scaled(1.25), scaled);
-    }
-
-    #[test]
-    fn names_each_shortcut_action() {
-        for (name, action) in [
-            ("previous", ShortcutAction::Previous),
-            ("next", ShortcutAction::Next),
-            ("primary", ShortcutAction::Primary),
-        ] {
-            assert_eq!(action.name(), name);
-            assert_eq!(ShortcutAction::from_name(name), Some(action));
-        }
-        for name in ["", "Next", "next ", "pause"] {
-            assert_eq!(ShortcutAction::from_name(name), None, "{name:?}");
-        }
     }
 
     #[test]

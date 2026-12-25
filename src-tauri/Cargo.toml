@@ -1,4 +1,4 @@
-# Aplicación de escritorio: une el dominio, los adaptadores de cada plataforma y la interfaz.
+# Aplicación de escritorio: une el dominio, los adaptadores de Windows y la interfaz.
 [package]
 name = "dofustabs"
 description = "Ventana maestra para jugar Dofus con varias cuentas"
@@ -15,12 +15,6 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 dofustabs-core = { path = "../crates/core" }
+dofustabs-platform-windows = { path = "../crates/platform-windows" }
 serde = { version = "1", features = ["derive"] }
 tauri = { version = "2", features = [] }
-
-[target.'cfg(target_os = "linux")'.dependencies]
-dofustabs-platform-linux = { path = "../crates/platform-linux" }
-signal-hook = "0.3"
-
-[target.'cfg(windows)'.dependencies]
-dofustabs-platform-windows = { path = "../crates/platform-windows" }

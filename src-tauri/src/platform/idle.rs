@@ -1,4 +1,4 @@
-//! Sistema de ventanas sin efecto, para cuando la plataforma no tiene adaptador.
+//! Sistema de ventanas sin efecto, para cuando el adaptador de Windows no arranca.
 use dofustabs_core::{GameWindow, GlobalShortcuts, PlatformError, Rect, Shortcut, WindowSystem};
 
 use super::{Desktop, Sink};
@@ -48,10 +48,6 @@ impl Desktop for IdleDesktop {
 
     fn raise(&self, _window_id: &str) -> Result<(), PlatformError> {
         Ok(())
-    }
-
-    fn physical_pixels(&self) -> bool {
-        false
     }
 
     fn listen(&self, _sink: Sink) {}

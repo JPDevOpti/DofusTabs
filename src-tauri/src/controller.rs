@@ -56,7 +56,6 @@ impl Controller {
     pub(crate) fn start(
         desktop: Arc<dyn Desktop>,
         notify: impl Fn(&AccountsState) + Send + 'static,
-        quit: impl Fn() + Send + Sync + 'static,
     ) -> Self {
         let (sender, messages) = mpsc::channel();
         let state = Arc::new(Mutex::new(AccountsState::default()));
@@ -65,7 +64,6 @@ impl Controller {
             let message = match signal {
                 Signal::Event(event) => Message::Event(event),
                 Signal::Action(action) => Message::Action(action),
-                Signal::Quit => return quit(),
             };
             let _ = signals.send(message);
         }));
@@ -125,7 +123,7 @@ impl Worker {
             match messages.recv_timeout(POLL_INTERVAL) {
                 Ok(Message::Stop) | Err(RecvTimeoutError::Disconnected) => break,
                 Ok(message) => self.handle(message),
-                Err(RecvTimeoutError::Timeout) => self.arrange(false, false),
+                Err(RecvTimeoutError::Timeout) => self.arrange(false),
             }
         }
         self.close();
@@ -134,12 +132,6 @@ impl Worker {
     fn handle(&mut self, message: Message) {
         match message {
             Message::Event(PlatformEvent::WindowsChanged) => self.sync(),
-            Message::Event(PlatformEvent::MainWindowMoved) => self.arrange(true, false),
-            Message::Event(PlatformEvent::EnvironmentReset) => {
-                self.shortcuts_on = false;
-                self.update_shortcuts();
-                self.arrange(true, false);
-            }
             Message::Action(action) => {
                 let change = match action {
                     ShortcutAction::Previous => self.session.select_previous(),
@@ -149,12 +141,12 @@ impl Worker {
                 if change.changed {
                     self.publish();
                 }
-                self.arrange(true, true);
+                self.arrange(true);
             }
             Message::Select(id) => {
                 self.session.select(&id);
                 self.publish();
-                self.arrange(true, true);
+                self.arrange(true);
             }
             Message::Move(id, to) => {
                 self.session.move_account(&id, to);
@@ -162,13 +154,13 @@ impl Worker {
             }
             Message::Area(area) => {
                 self.area = Some(area);
-                self.arrange(false, false);
+                self.arrange(false);
             }
             Message::Scale(scale) => {
                 self.scale = scale;
-                self.arrange(false, false);
+                self.arrange(false);
             }
-            Message::Follow => self.arrange(false, false),
+            Message::Follow => self.arrange(false),
             Message::Raise => self.raise(),
             Message::Stop => {}
         }
@@ -186,14 +178,14 @@ impl Worker {
                     self.publish();
                 }
                 self.update_shortcuts();
-                self.arrange(false, false);
+                self.arrange(false);
             }
             Err(error) => self.report(&error),
         }
     }
 
     // Ventana activa sobre el área y las demás ocultas
-    fn arrange(&mut self, force: bool, focus: bool) {
+    fn arrange(&mut self, focus: bool) {
         if self.session.accounts().is_empty() {
             self.layout = None;
             return;
@@ -205,7 +197,7 @@ impl Worker {
         let Some(layout) = Layout::of(&self.session, main, self.game_area()) else {
             return;
         };
-        if !force && self.layout.as_ref() == Some(&layout) {
+        if !focus && self.layout.as_ref() == Some(&layout) {
             return;
         }
         let desktop = Arc::clone(&self.desktop);
@@ -226,12 +218,7 @@ impl Worker {
 
     // Área de juego en los píxeles de la ventana principal
     fn game_area(&self) -> Option<Rect> {
-        let scale = if self.desktop.physical_pixels() {
-            self.scale
-        } else {
-            1.0
-        };
-        self.area.map(|area| area.scaled(scale))
+        self.area.map(|area| area.scaled(self.scale))
     }
 
     // Ventana acoplada encima de la aplicación sin darle el foco

@@ -2,14 +2,13 @@
 
 Objective: a Windows desktop app that docks every open Dofus client into one frameless master window with a sidebar, and switches accounts with global shortcuts.
 Branch: `rewrite` (orphan, local only). Delivery strategy: `ask-on-risk`. Forecast: well above 400 authored lines.
-Test runners: `npm test` (Vitest) for the frontend, `cargo test --workspace` for Rust (no Rust toolchain on the development machine; Rust is compiled and tested by CI on `windows-latest`).
+Test runners: `npm test` (Vitest) for the frontend, `cargo test --workspace` for Rust, both on Windows.
 
 Design reference: https://claude.ai/artifact/Kjwq63VZmaRpwkyEHamMcv (three screens: empty start, docked accounts, settings).
 
 ## Specs
 
-- **S1 Platform and stack.** Windows and Linux: "quieor que sirva apra windows y para linux" (2026-11-29, replaces the earlier "no mejor programemos esto para windows no para linux"). "busco rendimiento maximo y facilidad de uso con una buena interfaz", "hacienodla en Rust + Tauri 2".
-  - Assumption: Linux means the user's own desktop, Hyprland on Wayland. Wayland cannot embed another app's window, so on Linux the game window is placed over the game area through the compositor (`hyprctl`).
+- **S1 Platform and stack.** Windows only: "quiero que solo corra en windows no lo haremos para linux" (2026-12-25, replaces the 2026-11-29 request for Windows and Linux). "busco rendimiento maximo y facilidad de uso con una buena interfaz", "hacienodla en Rust + Tauri 2".
 - **S2 Master window.** "vaa a abrir una ventana, vacía al inicio, sin marcos, con una barra lateral". Window controls: "como lo vamos a hacer para windows quiero que si teng a para cerrar minimizar, etc".
 - **S3 Sidebar.** "la barra lateral debe ira la izquierda". "esta barra hagamosla un poco más pequequeña". Footer: "en la barra lateral en el footer de esta tendremos unbotón de configuración". Version: "abajo del icono de ajuste pongamos al versión empecemos por la 1.1". The shortcut legend in the sidebar footer is not shown: "eso no es necesario mostrarlo". Order: "el orden de las ventanas se debe poder cambiar en cualquiermomento sin tener que entrar al menu" (2026-11-29: tiles are reordered by dragging them in the sidebar).
 - **S4 Docked game windows.** "cuando se abra una ventana del juego dicha ventana queda embebida dentro de nuestro progama, se ve reflajo en la barra lateral", "cuando abra otra igual".
@@ -31,8 +30,8 @@ Technical decisions (assistant, not user requirements):
 ## Tasks
 
 - [ ] **T1** Skeleton: both windows with the designed interface and sample data, plus CI on Windows. Specs S1, S2, S3, S6 (interface only), S7. Route: frontend delegated to one writer (context backstop of a long session); Rust, Tauri config and CI inline. Status: implemented; not checked off because the app has not run on Windows and the CI workflow has never run (it needs a push). Commits: `20c48d2` (Rust workspace and Tauri app), `396ef6c` (interface), `932ffec` (CI). Risk: item 5 (new CI workflow and dependency manifests).
-- [ ] **T2** Client detection on Windows and on Linux (Hyprland): the sidebar shows the real open Dofus clients. Specs S1, S4. Route: inline. Commit: pending.
-- [ ] **T3** Docking on Windows and on Linux (Hyprland), switching with a click, restoring window borders on exit. Specs S1, S4. Route: inline. Commit: pending.
+- [ ] **T2** Client detection on Windows: the sidebar shows the real open Dofus clients. Specs S1, S4. Route: inline. Commit: pending.
+- [ ] **T3** Docking on Windows, switching with a click, restoring window borders on exit. Specs S1, S4. Route: inline. Commit: pending.
 - [ ] **T4** Global shortcuts F1, F2, F3. Specs S5. Route: inline. Commit: pending.
 - [ ] **T5** Settings wired to the backend and saved to disk. Specs S6. Route: inline. Commit: pending.
 - [ ] **T6** Background accounts (power saving), tray icon, start with Windows. Specs S6 (assumption). Route: inline. Commit: pending.
@@ -76,3 +75,4 @@ Technical decisions (assistant, not user requirements):
 - **L29** (2026-11-29) Windows adapter plugged into the app seam (`src-tauri/src/platform/windows.rs`): shortcuts and window changes reach the controller, the game area is scaled to physical pixels (`Rect::scaled`), the game follows the main window on move and resize, and is raised without activation when the app window gains focus. Type-checked for `x86_64-pc-windows-gnu` only; never run. Open behaviours: minimizing the app on Windows leaves the game on screen; a forced kill runs no cleanup.
 - **L30** (2026-11-29) Consolidated tree checked by the parent: `npm run typecheck` 0 errors, `npm test` 18 passed, `npm run format:check` clean, `npm run build` ok; in the container with `--locked`: `cargo test` core 64, platform-linux 60, platform-windows 41 passed; `cargo fmt --all --check` exit 0; `cargo clippy --workspace --all-targets -- -D warnings` clean; the same for `-p dofustabs -p dofustabs-platform-windows --target x86_64-pc-windows-gnu`; release build ok. Demo restarted with that build: `no_anim` true on the three demo windows, binds 102. Seen at restart: with the app's workspace not visible the docked window took a stale size (`879x567` instead of `1807x1095`); it corrects itself when the workspace is shown.
 - **L31** (2026-11-29, verbatim) "yo queiro que el aplicativo prime el rendimiento, el windows debe ir 100% ooptimizado y fluido sin consumir ram". Measured on the development machine with the demo running: 163 MB in total (PSS): app process 50, main webview 55, hidden settings webview 37, hidden changelog webview 17, network process 4; idle CPU 0.3 %; binary 12 MB. Not measured on Windows. Two paths were put to the user and are waiting for an answer: optimise the current app (create the settings and changelog windows on demand, full release optimisation, event hooks instead of polling on Windows) or rewrite the interface without a webview.
+- **L32** (2026-12-25, verbatim) "revisa la rama que se hizo para rust que quiero que solo corra en windows no lo haremos para linux", then "Sí, quítalo" on the plan. S1 rewritten. Removed: `crates/platform-linux`, `src-tauri/src/platform/linux.rs`, `scripts/simulate-clients.sh`, `signal-hook`, the `--send` forwarding, `Signal::Quit`, the events `MainWindowMoved` and `EnvironmentReset`, `physical_pixels`, and the Linux jobs that built Rust in CI and release. Uncommitted. Not observed: the app with real game clients on Windows.
