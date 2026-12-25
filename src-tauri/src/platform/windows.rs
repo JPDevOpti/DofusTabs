@@ -106,10 +106,6 @@ impl Desktop for WindowsPlatform {
         self.desktop.raise(window_id)
     }
 
-    fn physical_pixels(&self) -> bool {
-        true
-    }
-
     fn listen(&self, sink: Sink) {
         let mut watching = lock(&self.watching);
         if watching.is_some() {

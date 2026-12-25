@@ -1,4 +1,4 @@
-# Genera los instaladores de Windows y Linux y los adjunta a un borrador de release.
+# Genera los instaladores de Windows y los adjunta a un borrador de release.
 name: Release
 
 on:
@@ -11,20 +11,9 @@ jobs:
   build:
     permissions:
       contents: write
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: [windows-latest, ubuntu-22.04]
-
-    runs-on: ${{ matrix.platform }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
-
-      - name: Instalar dependencias del sistema (Linux)
-        if: matrix.platform == 'ubuntu-22.04'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils
 
       - uses: actions/setup-node@v6
         with:
@@ -44,6 +33,6 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: DofusTabs v__VERSION__
-          releaseBody: Instaladores para Windows y Linux. Los cambios de esta versión están en CHANGELOG.md.
+          releaseBody: Instaladores para Windows. Los cambios de esta versión están en CHANGELOG.md.
           releaseDraft: true
           prerelease: false

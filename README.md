@@ -6,15 +6,13 @@ Hecha con **Rust + Tauri 2** y una interfaz en **Svelte + TypeScript**.
 
 ## Estado
 
-En Linux con Hyprland la aplicación detecta las ventanas del juego abiertas, muestra una ficha por cuenta, acopla la ventana de la cuenta activa, oculta las demás y cambia de cuenta con un clic o con los atajos globales (F1 anterior, F2 siguiente, F3 principal). En los demás sistemas todavía no detecta los clientes del juego. La configuración aún no se guarda.
+La aplicación es solo para Windows. Detecta las ventanas del juego abiertas, muestra una ficha por cuenta, acopla la ventana de la cuenta activa, oculta las demás y cambia de cuenta con un clic o con los atajos globales (F1 anterior, F2 siguiente, F3 principal). Todavía no se ha probado con el juego abierto y la configuración aún no se guarda.
 
 ## Estructura
 
 ```
-crates/core               Dominio: reglas que no dependen de Windows, de Linux ni de Tauri
-crates/platform-linux     Adaptador de Hyprland
+crates/core               Dominio: reglas que no dependen de Windows ni de Tauri
 crates/platform-windows   Adaptadores contra la API de Windows
-scripts                   Utilidades de desarrollo
 src-tauri                 Aplicación: ventanas, comandos y arranque
 src/app                   Entrada de cada ventana
 src/features              Barra de título, barra lateral, área del juego, configuración
@@ -42,6 +40,6 @@ cargo test --workspace
 
 En el navegador, `http://localhost:1420/?empty` muestra el inicio sin cuentas y `http://localhost:1420/settings.html` la configuración.
 
-## Prueba sin el juego
+## Interruptores de desarrollo
 
-`scripts/simulate-clients.sh` abre tres terminales `alacritty` de clase `dofus-sim` que hacen de clientes del juego, y `scripts/simulate-clients.sh stop` las cierra. Con `DOFUSTABS_CLASS_PREFIX=dofus-sim` la aplicación solo acopla esas terminales; con `DOFUSTABS_NO_SHORTCUTS=1` no registra atajos globales.
+Con `DOFUSTABS_CLASS_PREFIX=<prefijo>` la aplicación solo toma las ventanas del juego cuyo ejecutable empieza por ese prefijo; con `DOFUSTABS_NO_SHORTCUTS=1` no registra atajos globales.

@@ -1,6 +1,6 @@
 # Workspace de Rust de DofusTabs.
 [workspace]
-members = ["src-tauri", "crates/core", "crates/platform-linux", "crates/platform-windows"]
+members = ["src-tauri", "crates/core", "crates/platform-windows"]
 resolver = "2"
 
 [workspace.package]

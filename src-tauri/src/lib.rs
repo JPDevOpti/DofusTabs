@@ -22,14 +22,10 @@ fn start_controller(app: &App) {
     let windows = &app.config().app.windows;
     let main = windows.iter().find(|window| window.label == MAIN_WINDOW);
     let title = main.map(|window| window.title.clone()).unwrap_or_default();
-    let (notifier, quitter) = (app.handle().clone(), app.handle().clone());
-    let controller = Controller::start(
-        platform::connect(&title),
-        move |state| {
-            let _ = notifier.emit_to(MAIN_WINDOW, ACCOUNTS_EVENT, state);
-        },
-        move || quitter.exit(0),
-    );
+    let notifier = app.handle().clone();
+    let controller = Controller::start(platform::connect(&title), move |state| {
+        let _ = notifier.emit_to(MAIN_WINDOW, ACCOUNTS_EVENT, state);
+    });
     let shown = app.get_webview_window(MAIN_WINDOW);
     if let Some(scale) = shown.and_then(|window| window.scale_factor().ok()) {
         controller.send(Message::Scale(scale));
@@ -52,16 +48,6 @@ fn follow_main(window: &Window, event: &WindowEvent) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    // Atajo reenviado a la aplicación en marcha.
-    let arguments: Vec<String> = std::env::args().skip(1).collect();
-    if let Some(outcome) = platform::forward_action(&arguments) {
-        if let Err(message) = outcome {
-            eprintln!("dofustabs: {message}");
-            std::process::exit(1);
-        }
-        return;
-    }
-
     tauri::Builder::default()
         .setup(|app| {
             start_controller(app);

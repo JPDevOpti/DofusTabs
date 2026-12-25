@@ -8,7 +8,6 @@ Reescritura completa de la app. Comparada con la 1.0, las cuentas dejan de ser v
 
 - Ventana maestra sin marco: la cuenta activa queda acoplada dentro de DofusTabs.
 - Barra lateral con una casilla por cada cuenta abierta y el icono de su clase.
-- Versión para Linux (Hyprland), además de Windows.
 - Compatibilidad con Dofus Retro, además de Dofus 3.
 - Atajo para volver a la cuenta principal: F3.
 - Las cuentas nuevas aparecen solas al abrir el juego, sin botón de refrescar.

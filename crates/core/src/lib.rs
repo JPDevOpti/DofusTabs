@@ -1,4 +1,4 @@
-//! Dominio de DofusTabs: reglas y contratos que no dependen de Windows, de Linux ni de Tauri.
+//! Dominio de DofusTabs: reglas y contratos que no dependen de Windows ni de Tauri.
 mod account;
 mod game;
 mod game_class;
