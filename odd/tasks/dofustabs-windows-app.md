@@ -35,7 +35,7 @@ Technical decisions (assistant, not user requirements):
 - [ ] **T3** Docking on Windows and on Linux (Hyprland), switching with a click, restoring window borders on exit. Specs S1, S4. Route: inline. Commit: pending.
 - [ ] **T4** Global shortcuts F1, F2, F3. Specs S5. Route: inline. Commit: pending.
 - [ ] **T5** Settings wired to the backend and saved to disk. Specs S6. Route: inline. Commit: pending.
-- [ ] **T6** Background accounts (power saving, mute), tray icon, start with Windows. Specs S6 (assumption). Route: inline. Commit: pending.
+- [ ] **T6** Background accounts (power saving), tray icon, start with Windows. Specs S6 (assumption). Route: inline. Commit: pending.
 - [ ] **T7** Installer. Specs S1. Route: inline. Commit: pending.
 - [x] **T8** Changelog window opened from the version button. Specs S8. Route: inline. Status: observed on Linux (Hyprland); not run on Windows. Commit: pending.
 

@@ -22,11 +22,5 @@
     >
       <Switch bind:checked={options.powerSaving} label="Modo ahorro" />
     </SettingRow>
-    <SettingRow title="Silenciar las que no estás viendo" description="Solo suena la cuenta activa">
-      <Switch
-        bind:checked={options.muteBackground}
-        label="Silenciar las cuentas que no estás viendo"
-      />
-    </SettingRow>
   </Card>
 </section>
